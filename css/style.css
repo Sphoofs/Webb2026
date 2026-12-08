@@ -14,7 +14,7 @@
 
 }
 
-*{
+* {
 
   box-sizing: border-box;
   margin: 0;
@@ -28,7 +28,7 @@ html{
 
 }
 
-body{
+body {
 
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background-color: var(--bg-page);
@@ -315,20 +315,327 @@ body{
 
 @media (max-width: 768px){
 
-  .navList{
+  .navList {
 
     gap: 1.1rem;
   
 }
 
-  .introSection{
+}
+
+.productsEyebrow,
+.sectionEyebrow{
+
+  color: #b6a8ef;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+
+}
+
+.productsEyebrow{
+
+  margin-bottom: 0.55rem;
+
+}
+
+.productsMain{
+
+  max-width: 1240px;
+  gap: 4rem;
+
+}
+
+.productsSection{
+
+  display: grid;
+  gap: 2rem;
+
+}
+
+.productsIntro{
+
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+
+}
+
+.productsIntro h2,
+.productsCta h2{
+
+  color: #241f33;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.15;
+
+}
+
+.productsIntro > p{
+
+  max-width: 440px;
+  color: #524778;
+
+}
+
+.productsIntro .sectionEyebrow,
+.productsCta .sectionEyebrow{
+
+  color: #5b43aa;
+  margin-bottom: 0.5rem;
+
+}
+
+.productGrid{
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+
+}
+
+.productCard{
+
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  border: 1px solid #e1deea;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(36, 31, 51, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+}
+
+.productCard:hover{
+
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px rgba(36, 31, 51, 0.14);
+
+}
+
+.productArt{
+
+  position: relative;
+  min-height: 230px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.12), transparent 60%),
+    var(--art-background, #241f33);
+
+}
+
+.productArt img{
+
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+
+}
+
+.productArt--nocturne{
+
+  --art-background: #241f33;
+
+}
+
+.productArt--Dissonance{
+
+  --art-background: #3a3645;
+
+}
+
+.productArt--aperture{
+
+  --art-background: #2c2933;
+
+}
+
+.productArtLabel{
+
+  position: absolute;
+  z-index: 2;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.35rem 0.65rem;
+  color: var(--text-light);
+  background-color: rgba(36, 31, 51, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+
+}
+
+.productInfo{
+
+  padding: 1.35rem 1.4rem 1.5rem;
+  display: grid;
+  justify-items: start;
+
+}
+
+.productCategory{
+
+  color: #5b43aa;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+}
+
+.productInfo h3{
+
+  margin-top: 0.2rem;
+  color: #241f33;
+  font-size: 1.45rem;
+  line-height: 1.3;
+
+}
+
+.productInfo > p:not(.productCategory){
+
+  margin-top: 0.55rem;
+  color: #524778;
+  font-size: 0.95rem;
+
+}
+
+.productLink{
+
+  margin-top: 1.2rem;
+  color: #5b43aa;
+  font-weight: 800;
+  text-decoration: none;
+
+}
+
+.productLink span{
+
+  display: inline-block;
+  margin-left: 0.2rem;
+  transition: transform 0.2s ease;
+
+}
+
+.productLink:hover span,
+.productLink:focus-visible span{
+
+  transform: translate(3px, -3px);
+
+}
+
+.productsCta{
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2rem 2.25rem;
+  color: var(--text-main);
+  background: linear-gradient(120deg, #eeeaf8, #ffffff);
+  border: 1px solid #e1deea;
+  border-radius: 12px;
+
+}
+
+.productsCta > div > p:last-child{
+
+  max-width: 580px;
+  margin-top: 0.5rem;
+  color: #524778;
+
+}
+
+.productsCta .buttonPrimary{
+
+  flex: 0 0 auto;
+  color: var(--text-light);
+  border-color: #5b43aa;
+
+}
+
+.productsCta .buttonPrimary:hover,
+.productsCta .buttonPrimary:focus-visible{
+
+  background-color: #524778;
+
+}
+
+@media (max-width: 900px){
+
+  .productGrid{
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  }
+
+}
+
+@media (max-width: 600px){
+
+  .productsIntro,
+  .productsCta{
+
+    align-items: flex-start;
+    flex-direction: column;
+
+  }
+
+  .productsMain{
+
+    padding-top: 2.5rem;
+
+  }
+
+  .productGrid{
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .productsCta{
+
+    padding: 1.5rem;
+
+  }
+
+  .productArt{
+
+    min-height: 210px;
+
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce){
+
+  .productCard,
+  .productLink span{
+
+    transition: none;
+
+  }
+
+}
+
+@media (max-width: 768px){
+
+  .introSection {
 
     grid-template-columns: 1fr;
     gap: 2rem;
   
 }
 
-  .introMedia{
+  .introMedia {
 
     order: -1;
   
